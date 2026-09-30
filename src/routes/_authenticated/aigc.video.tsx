@@ -45,7 +45,7 @@ const STYLES = [
   { v: "nostalgic", label: "怀旧" },
   { v: "playful", label: "俏皮" },
 ] as const;
-const DURATIONS = [15, 20, 30, 45, 60] as const;
+const DURATIONS = [15, 20, 25, 30, 45, 60] as const;
 const ASPECTS = ["9:16", "1:1", "16:9"] as const;
 const RESOLUTIONS = ["480p", "720p", "1080p"] as const;
 const REF_MAX = 20;
@@ -62,6 +62,8 @@ function VideoFlow() {
   const [realism, setRealism] = useState<"real" | "illustration">("real");
   const [duration, setDuration] = useState<(typeof DURATIONS)[number]>(15);
   const [aspect, setAspect] = useState<(typeof ASPECTS)[number]>("9:16");
+  const modelOptions = availableSeedanceModels();
+  const [model, setModel] = useState<string>(DEFAULT_DIRECTOR_MODEL);
   const [resolution, setResolution] = useState<(typeof RESOLUTIONS)[number]>("720p");
 
   // Step 02: reference assets (up to 20)
@@ -286,10 +288,11 @@ function VideoFlow() {
             <ChoiceRow label="画风" value={realism} options={[{ v: "real", label: "真人写实" }, { v: "illustration", label: "插画" }]} onChange={(v) => setRealism(v as any)} />
             <ChoiceRow label="时长" value={String(duration)} options={DURATIONS.map((d) => ({ v: String(d), label: `${d}s` }))} onChange={(v) => setDuration(Number(v) as any)} />
             <ChoiceRow label="画幅" value={aspect} options={ASPECTS.map((a) => ({ v: a, label: a }))} onChange={(v) => setAspect(v as any)} />
+            <ChoiceRow label="渲染模型" value={model} options={modelOptions.map((m) => ({ v: m.id, label: m.label }))} onChange={(v) => setModel(v)} />
             <ChoiceRow label="分辨率" value={resolution} options={RESOLUTIONS.map((r) => ({ v: r, label: r }))} onChange={(v) => setResolution(v as any)} />
           </div>
           <p className="border-t border-border px-4 py-2 text-[11px] font-medium text-muted-foreground">
-            渲染模型固定使用 seedance-2-pro（脚本驱动多镜路径，稳定默认）。
+            多镜导演台按每段 ≤15 秒拆镜渲染后拼接；25 秒会拆成多段。
           </p>
         </StepPanel>
 
@@ -517,7 +520,7 @@ function VideoFlow() {
                 <span className="text-[11px] font-bold text-amber-600">需要先生成脚本</span>
               )}
               <span className="ml-auto text-[11px] text-muted-foreground">
-                模型 · seedance-2-pro（固定） · 主角 · {characterMode === "auto" ? "AI 自动" : selectedCharacter?.name ?? "未选"}
+                模型 · {modelOptions.find((m) => m.id === model)?.label ?? model} · 主角 · {characterMode === "auto" ? "AI 自动" : selectedCharacter?.name ?? "未选"}
               </span>
             </div>
 

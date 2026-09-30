@@ -15,6 +15,7 @@
 //     completed when status === "succeeded" (also: running/failed/ready_to_stitch/stitching)
 
 import type { Asset } from "@/types";
+import { SEEDANCE_2_PRO, resolveSeedanceModelStrict } from "./seedance-models";
 
 // ─── Script shape ────────────────────────────────────────────────────────────
 
@@ -87,7 +88,7 @@ export type DirectorCreateInput = {
   model?: string;
 };
 
-export const DEFAULT_DIRECTOR_MODEL = "seedance-2-pro";
+export const DEFAULT_DIRECTOR_MODEL = SEEDANCE_2_PRO;
 
 export function buildDirectorCreatePayload(input: DirectorCreateInput): Record<string, unknown> {
   const body: Record<string, unknown> = {
@@ -96,7 +97,7 @@ export function buildDirectorCreatePayload(input: DirectorCreateInput): Record<s
     script: input.script,
     picked_assets: input.pickedAssets,
     style: input.style ?? null,
-    model: input.model ?? DEFAULT_DIRECTOR_MODEL,
+    model: resolveSeedanceModelStrict(input.model ?? DEFAULT_DIRECTOR_MODEL).id,
     resolution: input.resolution ?? "720p",
     user_prompt: input.userPrompt ?? null,
     aspect: input.aspect,
@@ -322,7 +323,7 @@ export type SurprisePreviewInput = {
   realism?: string;
 };
 
-export const DEFAULT_SURPRISE_MODEL = "seedance-2-pro";
+export const DEFAULT_SURPRISE_MODEL = SEEDANCE_2_PRO;
 
 export function buildSurprisePreviewPayload(input: SurprisePreviewInput): Record<string, unknown> {
   return {
@@ -332,7 +333,7 @@ export function buildSurprisePreviewPayload(input: SurprisePreviewInput): Record
     aspect: input.aspect,
     image_urls: input.imageUrls,
     duration: input.duration ?? 15,
-    model: input.model ?? DEFAULT_SURPRISE_MODEL,
+    model: resolveSeedanceModelStrict(input.model ?? DEFAULT_SURPRISE_MODEL).id,
     resolution: input.resolution ?? "720p",
     // Backend only recognizes `photoreal` for realistic Seedance output.
     realism: input.realism ?? "photoreal",
@@ -369,7 +370,7 @@ export function buildSurpriseSubmitPayload(input: SurpriseSubmitInput): Record<s
     shop_id: input.shopId,
     aspect: input.aspect,
     duration: input.duration ?? 15,
-    model: input.model ?? DEFAULT_SURPRISE_MODEL,
+    model: resolveSeedanceModelStrict(input.model ?? DEFAULT_SURPRISE_MODEL).id,
     resolution: input.resolution ?? "720p",
     // Backend only recognizes `photoreal` for realistic Seedance output.
     realism: input.realism ?? "photoreal",
