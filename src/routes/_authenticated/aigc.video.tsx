@@ -675,7 +675,7 @@ function JobPanel({ job, onReset }: { job: { id: string; status: string; videoUr
             className="ml-auto inline-flex h-7 items-center gap-1 rounded-md border border-border bg-white px-2 font-bold text-graphite hover:bg-secondary"
           >去素材库</Link>
           <Link
-            to="/publish"
+            to="/publish" search={{ mode: "manual" }}
             className="inline-flex h-7 items-center gap-1 rounded-md bg-primary px-2 font-bold text-primary-foreground hover:opacity-90"
           >去发布中心</Link>
         </div>
