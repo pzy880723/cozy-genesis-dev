@@ -118,7 +118,7 @@ function DashboardPage() {
                   <b className="text-sm font-bold">{failedTargets} 个发布目标失败</b>
                   <div className="mt-0.5 text-xs text-muted-foreground">账号响应超时，可在发布中心重试。</div>
                 </div>
-                <Link to="/publish" className="text-right text-xs font-bold text-[var(--warning)] hover:underline">查看</Link>
+                <Link to="/publish" search={{ mode: "manual" }} className="text-right text-xs font-bold text-[var(--warning)] hover:underline">查看</Link>
               </div>
             )}
             <div className="grid grid-cols-[64px_1fr_70px] items-center gap-3 border-b border-[#f0f0f1] px-4 py-3 last:border-b-0">

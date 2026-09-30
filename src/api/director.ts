@@ -41,7 +41,7 @@ export type GenerateScriptInput = {
   shopId: string;
   imageUrls: string[];
   videoType: string;
-  duration: 15 | 20 | 30 | 45 | 60;
+  duration: 15 | 20 | 25 | 30 | 45 | 60;
   aspect: string;
   topic?: string;
   highlight?: string;

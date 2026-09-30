@@ -551,7 +551,7 @@ function ResultPanel({
               >下载封面</a>
             )}
             <Link
-              to="/publish"
+              to="/publish" search={{ mode: "manual" }}
               className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-white px-4 text-xs font-bold text-graphite hover:bg-secondary"
             >去发布中心</Link>
             <button
