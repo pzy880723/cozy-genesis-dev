@@ -7,6 +7,7 @@ import { shopsApi } from "@/api/shops";
 import { assetsApi } from "@/api/assets";
 import {
   directorApi,
+  DEFAULT_DIRECTOR_MODEL,
   toImageUrls,
   toPickedAssets,
   type DirectorScript,
@@ -14,6 +15,7 @@ import {
 } from "@/api/director";
 import { clipsFromScript, type DirectorClip } from "@/api/director-payload";
 import type { Asset } from "@/types";
+import { availableSeedanceModels } from "@/api/seedance-models";
 import {
   ArrowLeft, Sparkles, RefreshCw, Loader2, X, CheckCircle2,
   AlertTriangle, Wand2, Film, User2, Bot,
@@ -244,6 +246,7 @@ function VideoFlow() {
         aspect,
         style: `${style} · ${realism}`,
         resolution,
+        model,
         userPrompt: [topic, highlight, brief].filter(Boolean).join("\n") || undefined,
         characterMode,
         selectedCharacter: characterMode === "library" ? selectedCharacter : null,
